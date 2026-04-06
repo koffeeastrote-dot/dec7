@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open my Envelopes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2d1b16, #5a3e36, #8d6e63);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Sparkles */
+.sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #ffccbc;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkleAnim 0.8s ease-out forwards;
+}
+
+@keyframes sparkleAnim {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2) translateY(-20px); opacity: 0; }
+}
+
+/* Intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #2d1b16;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    animation: fadeOut 2s ease 3s forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* Layout */
+.container {
+    margin-top: 140px;
+    padding: 40px;
+}
+
+.title-gif img {
+    width: 180px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #ffccbc;
+}
+
+/* Envelopes */
+.envelopes {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+}
+
+.envelope {
+    width: 180px;
+    height: 120px;
+    background: linear-gradient(145deg, #6d4c41, #3e2723);
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.envelope:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ffccbc;
+}
+
+/* flap */
+.envelope::before {
+    content: '';
+    position: absolute;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 60px solid #4e342e;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: 0.5s;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+/* Overlay (LETTER POPUP) */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.letter-popup {
+    position: relative;
+    background: #fff3e0;
+    color: #5d4037;
+    padding: 40px;
+    border-radius: 18px;
+    max-width: 600px;
+    width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>✨ Opening your surprise... ✨</h1>
+</div>
+
+<div class="container">
+    <h1>💌 Look what inside, open it my love!! 💌</h1>
+
+    <div class="title-gif">
+        <img src="https://cdn.dribbble.com/userupload/41873110/file/original-bc920af991686f1bcde0c7be758c0da0.gif">
+    </div>
+
+    <!-- ENVELOPES -->
+    <div class="envelopes">
+        <div class="envelope" onclick="openEnvelope(event,1,this)"></div>
+        <div class="envelope" onclick="openEnvelope(event,2,this)"></div>
+        <div class="envelope" onclick="openEnvelope(event,3,this)"></div>
+    </div>
+</div>
+
+<!-- LETTER 1 -->
+<div id="overlay1" class="overlay">
+    <div class="letter-popup">
+        <span class="close-btn" onclick="closeLetter()">✖</span>
+        <h2>🎂 Happy Monthsary 🎂</h2>
+        <p>Happy 16th Months my love 💖</p>
+        <p>You are the only women that i loved even we fought so much but still fix it when we feel guilt of fighting.</p>
+        <div style="font-size:30px">🍩 🍩 🍩</div>
+    </div>
+</div>
+
+<!-- LETTER 2 -->
+<div id="overlay2" class="overlay">
+    <div class="letter-popup">
+        <span class="close-btn" onclick="closeLetter()">✖</span>
+        <h2>💖 I Love You 💖</h2>
+        <p>You make my world brighter ✨</p>
+        <p>Every moment with you feels magical and peaceful when i'm with you, through every call annd chats feels that you are here beside me 🌙</p>
+        <div style="font-size:30px">🍩 🍫 🍩</div>
+    </div>
+</div>
+
+<!-- LETTER 3 -->
+<div id="overlay3" class="overlay">
+    <div class="letter-popup">
+        <span class="close-btn" onclick="closeLetter()">✖</span>
+        <h2>🌹 Forever Us 🌹</h2>
+        <p>More months, more memories for us💞</p>
+        <p>I will always choose you, today and forever we still have more paths between this relationship and endure loyalty, trust and strenght to stay and fight for our love❤️</p>
+        <div style="font-size:30px">🍓 🍩 🍓</div>
+    </div>
+</div>
+
+<script>
+function createSparkles(x, y) {
+    for (let i = 0; i < 15; i++) {
+        let s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+    }
+}
+
+function openEnvelope(e, num, el) {
+    createSparkles(e.clientX, e.clientY);
+
+    document.querySelectorAll('.envelope').forEach(env => env.classList.remove('open'));
+    el.classList.add('open');
+
+    setTimeout(() => {
+        document.getElementById('overlay' + num).style.display = 'flex';
+    }, 400);
+}
+
+function closeLetter() {
+    document.querySelectorAll('.overlay').forEach(o => o.style.display = 'none');
+    document.querySelectorAll('.envelope').forEach(env => env.classList.remove('open'));
+}
+</script>
+
+</body>
+</html>
